@@ -4,7 +4,7 @@ Choose a color and enter a genre and we'll help you make a playlist that fits yo
 ## Demo Video:
 
 #### Watch the site in action here:
-<iframe width="560" height="315" src="https://www.youtube.com/embed/732lqcMHOSs?si=VIJ3Ur01L1IUh8AU" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+[![Demo](https://img.youtube.com/vi/732lqcMHOSs/0.jpg)](https://www.youtube.com/watch?v=732lqcMHOSs)
 
 #### The playlist is automatically added to your Spotify account. This is what it looks like when you click "save" on the site:
 <img width="450" alt="playlist_demo" src="./public/demos/playlist_demo.png">
