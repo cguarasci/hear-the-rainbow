@@ -5,7 +5,8 @@ class SearchBar extends React.Component {
   constructor(props) {
     super(props);
     this.state = {
-      "searchTerm": ""
+      "searchTerm": "",
+      "color": ""
     };
     this.search = this.search.bind(this);
     this.handleTermChange = this.handleTermChange.bind(this);
@@ -14,7 +15,9 @@ class SearchBar extends React.Component {
   }
 
   handleClick(event) {
-    event.target.setSelectionRange(0, event.target.value.length);
+    if (event.target.setSelectionRange) {
+      event.target.setSelectionRange(0, event.target.value.length);
+    }
   }
 
   handleKeyPress(event) {
@@ -28,14 +31,54 @@ class SearchBar extends React.Component {
   }
 
   search() {
+    if (this.props.noInput) {
+      this.props.onSearch('');
+      return;
+    }
     this.state.searchTerm && this.props.onSearch(this.state.searchTerm);
   }
 
   render() {
+    const activeColor = this.props.color || '#000000';
+    const { genres } = this.props;
+
     return (
       <div className="SearchBar">
-        <input id="search-input" placeholder="Enter a Genre" onChange={this.handleTermChange} onKeyPress={this.handleKeyPress} onClick={this.handleClick} />
-        <a onClick={this.search}>GENERATE PLAYLIST</a>
+        {this.props.noInput ? null : genres && genres.length ? (
+          <select
+            id="search-input"
+            className="genre-select"
+            value={this.state.searchTerm}
+            onChange={this.handleTermChange}
+          >
+            <option value="" disabled>Select a genre</option>
+            {genres.map((genre) => (
+              <option key={genre} value={genre}>{genre}</option>
+            ))}
+          </select>
+        ) : (
+          <input id="search-input" placeholder="Enter a Genre" onChange={this.handleTermChange} onKeyPress={this.handleKeyPress} onClick={this.handleClick} />
+        )}
+        <button
+          type="button"
+          className='uiverse-button'
+          style={{
+            '--button-color': activeColor,
+            '--button-hover-color': activeColor,
+            '--button-rotation': '2deg',
+          }}
+          onClick={this.search}
+        >
+          <span className="uiverse-button-sweep" />
+          <span className="uiverse-button-icon">
+            <svg
+              viewBox="0 0 64 64"
+              aria-hidden="true"
+            >
+              <path d="M26 20.5v23l18-11.5-18-11.5Z" />
+            </svg>
+          </span>
+        </button>
       </div>
     );
   }

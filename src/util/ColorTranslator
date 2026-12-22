@@ -1,0 +1,40 @@
+import tinycolor from 'tinycolor2';
+
+export function colorToValues(color) {
+  const { r, g, b } = tinycolor(color).toRgb();
+  const brightness = tinycolor(color).getBrightness();
+  let energy, danceability, valence, loudness;
+
+  if (r >= b) {
+    energy = danceability = valence = r;
+  } else {
+    const maxB = b < 50 ? 255 + b : 255;
+    energy = danceability = maxB - b;
+    valence = brightness;
+  }
+
+  if (r >= g) {
+    loudness = r;
+  } else {
+    const maxG = g < 50 ? 255 + g : 255;
+    loudness = maxG - g;
+  }
+
+  const clamp = (n) => Math.max(0, Math.min(1, n / 255));
+  return {
+    energy: clamp(energy),
+    danceability: clamp(danceability),
+    valence: clamp(valence),
+    loudness: clamp(loudness),
+  };
+}
+
+export function colorToVibe(color) {
+  const targets = colorToValues(color);
+  const energetic = targets.energy >= 0.5;
+  const positive = targets.valence >= 0.5;
+  const label = energetic
+    ? positive ? 'bright and energetic' : 'intense and dark'
+    : positive ? 'warm and easygoing' : 'moody and mellow';
+  return { label, targets };
+}

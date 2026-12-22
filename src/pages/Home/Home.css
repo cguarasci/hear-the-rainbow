@@ -1,0 +1,275 @@
+.More-link {
+  justify-content: center;
+  cursor: pointer;
+  width: 150px;
+  height: 20px;
+  padding: 0.5rem 1rem;
+  border-radius: 54px;
+  background-color: #272727;
+  text-align: center;
+  font-size: .83rem;
+  font-style: normal;
+  text-decoration: none;
+  color: white;
+  transition: background-color .25s;
+  margin-top: 9px;
+  align-content: center;
+}
+
+.More-link:hover {
+  background-color: rgba(100, 100, 100, 0.7);
+}
+
+.home-pg { 
+    min-height: 100vh;
+    color: white;
+    font-family: GothamLight, sans-serif;
+    padding: 20px;
+    box-sizing: border-box; 
+}
+
+.home-header { 
+    display: flex; 
+    align-items: center; 
+    justify-content: space-between; 
+    margin: 10px 10px 30px; 
+}
+
+.home-logo { 
+    height: 50px; 
+}
+
+.home-back { 
+    background: none; 
+    border: 1px solid #fff5; 
+    color: white; 
+    padding: 10px 14px; 
+    border-radius: 20px; 
+    cursor: pointer; 
+    font-family: 'GothamLight';
+}
+
+.home-columns { 
+    display: grid; 
+    grid-template-columns: 3fr 2fr; 
+    gap: 20px; 
+    align-items: start; 
+}
+
+@media (max-width: 800px) {
+    .home-columns {
+        grid-template-columns: 1fr; 
+    } 
+}
+
+.home-panel { 
+    background: rgba(18, 18, 18, 0.8); 
+    border-radius: 12px; 
+    padding: 30px; 
+    max-height: 75vh; 
+    overflow-y: auto; 
+}
+.home-panel-top { 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    gap: 10px; 
+}
+
+.home-panel-top h3 { 
+    margin: 0; 
+}
+
+.home-actions { 
+    display: flex; 
+    gap: 8px; 
+}
+
+.home-actions button { 
+    background: #ffffff22; 
+    color: white; 
+    border: none; 
+    padding: 10px 12px; 
+    border-radius: 16px; 
+    cursor: pointer; 
+    font-family: 'GothamLight';
+}
+
+.home-actions button:disabled { 
+    opacity: 0.4; 
+    cursor: default; 
+}
+
+.home-note { 
+    color: #bbb; 
+    font-size: 0.9rem;
+    font-family: 'GothamLight';
+    margin-top: 15px;
+}
+
+.track-list { 
+    list-style: none; 
+    margin: 12px 0; 
+    padding: 0; 
+    display: flex; 
+    flex-direction: column; 
+    gap: 6px; 
+}
+
+.track-row { 
+    width: 100%; 
+    display: flex; 
+    align-items: center; 
+    gap: 12px; 
+    background: #ffffff0f; 
+    color: white; 
+    border: 2px solid transparent; 
+    border-radius: 10px; 
+    padding: 8px 12px; 
+    cursor: pointer; 
+    text-align: left; 
+}
+
+.track-row:hover { 
+    background: #ffffff1c; 
+}
+
+.track-row.selected { 
+    border-color: var(--accent, #fff); 
+    background: #ffffff22; 
+}
+
+.track-cover { 
+    width: 44px; 
+    height: 44px; 
+    border-radius: 6px; 
+    object-fit: cover; 
+}
+
+.track-text { 
+    display: flex; 
+    flex-direction: column; 
+    flex: 1; 
+    min-width: 0; 
+}
+
+.track-name { 
+    font-weight: bold; 
+    white-space: nowrap; 
+    overflow: hidden; 
+    text-overflow: ellipsis; 
+    font-family: 'GothamMedium';
+}
+
+.track-artist { 
+    font-size: 0.85rem; 
+    color: #bbb;
+    font-family: 'GothamLight';
+    margin-top: 10px;
+}
+
+.track-check { 
+    font-size: 1.2rem; 
+    width: 24px; 
+    text-align: center; 
+}
+
+.playlist-name { 
+    width: 100%; 
+    box-sizing: border-box; 
+    background: transparent; 
+    border: none; 
+    border-bottom: 2px solid #fff5; 
+    color: white; 
+    font-size: 1.3rem; 
+    padding: 6px 0; 
+    outline: none; 
+    margin-top: 20px;
+    font-family: 'GothamBold';
+}
+
+.playlist-row { 
+    display: flex; 
+    align-items: center; 
+    gap: 10px; 
+    padding: 6px 4px; 
+    border-bottom: 1px solid #ffffff14; 
+}
+
+.playlist-remove { 
+    background: none; 
+    border: none; 
+    color: #bbb; 
+    cursor: pointer; 
+    font-size: 1rem; 
+}
+
+.playlist-remove:hover { 
+    color: white; 
+}
+
+.save-btn { 
+    width: 100%; 
+    padding: 12px;
+    border: none; 
+    border-radius: 24px; 
+    background: var(--accent, #1db954); 
+    color: white; 
+    font-weight: bold; 
+    font-size: 1rem; 
+    cursor: pointer; 
+}
+
+.save-btn:disabled { 
+    opacity: 0.4; 
+    cursor: default; 
+}
+
+.cover-wrap { 
+    display: flex; 
+    flex-direction: column;
+    align-items: center; 
+    gap: 8px; 
+    margin-bottom: 14px; 
+}
+
+.cover-art { 
+    width: 180px; 
+    height: 180px; 
+    padding: 0; 
+    border: 2px dashed #fff5; 
+    border-radius: 10px; 
+    cursor: pointer; 
+    color: white; 
+    display: flex; 
+    align-items: flex-end; 
+    overflow: hidden; 
+}
+
+.cover-art:hover { 
+    border-color: #fffa; 
+}
+
+.cover-hint { 
+    width: 100%; 
+    padding: 6px;
+    font-size: 0.85rem; 
+    background: rgba(0, 0, 0, 0.55); 
+    opacity: 0; 
+    transition: opacity 0.15s; 
+}
+
+.cover-art:hover .cover-hint, .cover-art:focus-visible .cover-hint { 
+    opacity: 1; 
+}
+
+.cover-reset { 
+    background: none; 
+    border: none; 
+    color: #bbb; 
+    font-size: 0.85rem; 
+    cursor: pointer; 
+    text-decoration: underline;
+    font-family: 'GothamLight';
+    margin-top: 10px;
+}

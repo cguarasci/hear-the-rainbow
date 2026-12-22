@@ -1,0 +1,49 @@
+const COLOR_ORDER = ['red', 'orange', 'yellow', 'green', 'teal', 'blue', 'purple', 'pink'];
+
+const TABLE = {
+  'acoustic': ['acoustic pop', [['acoustic rock', 'folk punk'], ['flamenco', 'latin pop'], ['ukulele', 'acoustic pop'], ['folk', 'indie folk'], ['bossa nova', 'easy listening'], ['singer-songwriter', 'slowcore'], ['singer-songwriter', 'soft rock'], ['acoustic pop', 'adult standards']]],
+  'afrobeat': ['afrobeat', [['afroswing', 'afrobeat'], ['amapiano', 'afrobeats'], ['afropop', 'highlife'], ['highlife', 'afrobeat'], ['afro house', 'afrobeats'], ['afro soul', 'afrobeat'], ['afro soul', 'afrobeats'], ['afropop', 'afrobeats']]],
+  'alt-rock': ['alternative rock', [['grunge', 'post-hardcore'], ['funk rock', 'garage rock'], ['power pop', 'indie rock'], ['alternative country', 'folk rock'], ['dream pop', 'shoegaze'], ['emo', 'slowcore'], ['dream pop', 'art rock'], ['indie pop', 'pop rock']]],
+  'alternative': ['modern rock', [['post-grunge', 'nu metal'], ['funk rock', 'alternative hip hop'], ['indie pop', 'pop rock'], ['indie folk', 'folk rock'], ['indietronica', 'dream pop'], ['emo', 'sadcore'], ['alt z', 'dark pop'], ['indie pop', 'bedroom pop']]],
+  'ambient': ['ambient', [['dark ambient', 'drone'], ['psybient', 'downtempo'], ['ambient pop', 'new age'], ['environmental', 'new age'], ['chillwave', 'ambient'], ['ambient folk', 'drone'], ['space ambient', 'dream pop'], ['ambient pop', 'chillwave']]],
+  'blues': ['blues', [['blues rock', 'electric blues'], ['texas blues', 'soul blues'], ['jump blues', 'boogie-woogie'], ['country blues', 'delta blues'], ['jazz blues', 'acoustic blues'], ['delta blues', 'piano blues'], ['soul blues', 'jazz blues'], ['rhythm and blues', 'soul blues']]],
+  'chill': ['chill pop', [['dark pop', 'trip hop'], ['tropical house', 'chill r&b'], ['chill pop', 'indie pop'], ['indie folk', 'chillhop'], ['chillwave', 'chill lounge'], ['sad lo-fi', 'dark pop'], ['chill r&b', 'alternative r&b'], ['chill pop', 'bedroom pop']]],
+  'classical': ['classical', [['late romantic era', 'opera'], ['baroque', 'spanish classical'], ['classical era', 'early music'], ['orchestral', 'impressionism'], ['impressionism', 'classical piano'], ['neoclassical', 'classical piano'], ['late romantic era', 'chamber music'], ['early romantic era', 'classical piano']]],
+  'country': ['country', [['outlaw country', 'country rock'], ['honky tonk', 'country road'], ['country pop', 'bro-country'], ['bluegrass', 'americana'], ['alt country', 'neo-traditional country'], ['traditional country', 'americana'], ['country soul', 'torch song'], ['contemporary country', 'country pop']]],
+  'dance': ['dance pop', [['hardstyle', 'electro house'], ['reggaeton', 'eurodance'], ['dance pop', 'disco'], ['tropical house', 'balearic'], ['deep house', 'chillwave'], ['progressive house', 'trance'], ['synthpop', 'electropop'], ['dance pop', 'electropop']]],
+  'deep-house': ['deep house', [['tech house', 'bass house'], ['afro house', 'latin house'], ['funky house', 'disco house'], ['organic house', 'balearic'], ['melodic house', 'chillout'], ['progressive house', 'deep house'], ['soulful house', 'vocal house'], ['vocal house', 'piano house']]],
+  'disco': ['disco', [['nu disco', 'italo disco'], ['disco house', 'funk'], ['disco', 'post-disco'], ['philly soul', 'funk'], ['balearic', 'nu disco'], ['post-disco', 'synth funk'], ['italo disco', 'soul'], ['disco', 'dance pop']]],
+  'drum-and-bass': ['drum and bass', [['neurofunk', 'darkstep'], ['jump up', 'drumstep'], ['liquid funk', 'jungle'], ['jungle', 'atmospheric drum and bass'], ['liquid funk', 'atmospheric drum and bass'], ['atmospheric drum and bass', 'drum and bass'], ['liquid funk', 'jazzstep'], ['liquid funk', 'drum and bass']]],
+  'dubstep': ['dubstep', [['brostep', 'riddim'], ['bass house', 'future bass'], ['future bass', 'melodic dubstep'], ['chillstep', 'melodic dubstep'], ['chillstep', 'future bass'], ['melodic dubstep', 'chillstep'], ['future bass', 'melodic dubstep'], ['future bass', 'melodic dubstep']]],
+  'edm': ['edm', [['big room', 'hardstyle'], ['electro house', 'tropical house'], ['progressive house', 'dance pop'], ['tropical house', 'deep house'], ['chillstep', 'future bass'], ['melodic house', 'trance'], ['progressive trance', 'melodic house'], ['edm', 'dance pop']]],
+  'electronic': ['electronica', [['industrial', 'techno'], ['electro', 'funk'], ['electropop', 'synthpop'], ['downtempo', 'folktronica'], ['ambient', 'downtempo'], ['idm', 'ambient'], ['synthwave', 'darkwave'], ['synthpop', 'electropop']]],
+  'folk': ['folk', [['folk punk', 'folk metal'], ['celtic', 'bluegrass'], ['folk pop', 'neo mellow'], ['indie folk', 'americana'], ['freak folk', 'new age'], ['neo mellow', 'singer-songwriter'], ['neofolk', 'chamber folk'], ['folk pop', 'indie folk']]],
+  'funk': ['funk', [['funk metal', 'funk rock'], ['p funk', 'afrobeat'], ['disco', 'funk'], ['jam band', 'funk'], ['acid jazz', 'nu jazz'], ['jazz funk', 'soul'], ['neo soul', 'quiet storm'], ['funk', 'disco']]],
+  'hip-hop': ['hip hop', [['hardcore hip hop', 'drill'], ['trap', 'southern hip hop'], ['pop rap', 'hip pop'], ['jazz rap', 'conscious hip hop'], ['lo-fi hip hop', 'chillhop'], ['sad rap', 'emo rap'], ['melodic rap', 'cloud rap'], ['pop rap', 'melodic rap']]],
+  'house': ['house', [['tech house', 'bass house'], ['afro house', 'latin house'], ['funky house', 'disco house'], ['organic house', 'tropical house'], ['deep house', 'lounge'], ['progressive house', 'melodic house'], ['soulful house', 'vocal house'], ['vocal house', 'dance pop']]],
+  'indie': ['indie rock', [['garage rock', 'post-punk'], ['alternative dance', 'indie rock'], ['indie pop', 'jangle pop'], ['indie folk', 'folk rock'], ['dream pop', 'chillwave'], ['emo', 'slowcore'], ['dream pop', 'art pop'], ['bedroom pop', 'indie pop']]],
+  'indie-pop': ['indie pop', [['noise pop', 'indie punk'], ['alternative dance', 'indietronica'], ['jangle pop', 'twee pop'], ['indie folk', 'chamber pop'], ['dream pop', 'chillwave'], ['sadcore', 'slowcore'], ['art pop', 'dark pop'], ['bedroom pop', 'twee pop']]],
+  'jazz': ['jazz', [['free jazz', 'jazz fusion'], ['latin jazz', 'afro-cuban jazz'], ['swing', 'dixieland'], ['bossa nova', 'jazz guitar'], ['cool jazz', 'smooth jazz'], ['modal jazz', 'jazz piano'], ['torch song', 'vocal jazz'], ['vocal jazz', 'bossa nova']]],
+  'k-pop': ['k-pop', [['k-rap', 'k-pop boy group'], ['k-pop boy group', 'k-pop girl group'], ['k-pop', 'k-pop girl group'], ['k-indie', 'korean ost'], ['k-indie', 'korean r&b'], ['korean ballad', 'korean ost'], ['korean r&b', 'korean ballad'], ['k-pop girl group', 'k-pop']]],
+  'latin': ['latin', [['trap latino', 'latin hip hop'], ['reggaeton', 'salsa'], ['latin pop', 'cumbia'], ['regional mexican', 'mariachi'], ['bossa nova', 'latin jazz'], ['bolero', 'balada'], ['bolero', 'bachata'], ['bachata', 'latin pop']]],
+  'lo-fi': ['lo-fi', [['lo-fi emo', 'lo-fi indie'], ['lo-fi house', 'lo-fi beats'], ['lo-fi chill', 'lo-fi beats'], ['lo-fi chill', 'lo-fi beats'], ['lo-fi beats', 'lo-fi chill'], ['sad lo-fi', 'lo-fi emo'], ['sad lo-fi', 'lo-fi indie'], ['lo-fi chill', 'lo-fi indie']]],
+  'metal': ['metal', [['thrash metal', 'death metal'], ['heavy metal', 'power metal'], ['glam metal', 'power metal'], ['folk metal', 'viking metal'], ['progressive metal', 'post-metal'], ['doom metal', 'gothic metal'], ['gothic metal', 'symphonic metal'], ['symphonic metal', 'glam metal']]],
+  'pop': ['pop', [['dark pop', 'pop punk'], ['dance pop', 'latin pop'], ['teen pop', 'bubblegum pop'], ['folk-pop', 'acoustic pop'], ['chill pop', 'dream pop'], ['sadcore', 'art pop'], ['dark pop', 'electropop'], ['bedroom pop', 'synthpop']]],
+  'punk': ['punk', [['hardcore punk', 'street punk'], ['ska punk', 'skate punk'], ['pop punk', 'power pop'], ['folk punk', 'cowpunk'], ['post-punk', 'new wave'], ['emo', 'post-hardcore'], ['deathrock', 'post-punk'], ['pop punk', 'power pop']]],
+  'r-n-b': ['r&b', [['trap soul', 'alternative r&b'], ['new jack swing', 'contemporary r&b'], ['funk', 'motown'], ['neo soul', 'southern soul'], ['chill r&b', 'neo soul'], ['alternative r&b', 'quiet storm'], ['quiet storm', 'urban contemporary'], ['contemporary r&b', 'r&b']]],
+  'reggae': ['reggae', [['dub', 'roots reggae'], ['dancehall', 'reggae fusion'], ['reggae', 'ska'], ['roots reggae', 'reggae rock'], ['dub', 'lovers rock'], ['roots reggae', 'dub'], ['lovers rock', 'roots reggae'], ['lovers rock', 'reggae']]],
+  'rock': ['rock', [['hard rock', 'metal'], ['southern rock', 'funk rock'], ['power pop', 'pop rock'], ['folk rock', 'country rock'], ['psychedelic rock', 'soft rock'], ['emo', 'slowcore'], ['art rock', 'dream pop'], ['soft rock', 'pop rock']]],
+  'soul': ['soul', [['psychedelic soul', 'funk'], ['motown', 'northern soul'], ['northern soul', 'soul'], ['southern soul', 'country soul'], ['neo soul', 'soul jazz'], ['soul blues', 'deep soul'], ['quiet storm', 'neo soul'], ['motown', 'soul']]],
+  'synth-pop': ['synthpop', [['industrial', 'ebm'], ['new wave', 'electropop'], ['dance pop', 'new romantic'], ['new wave', 'synthpop'], ['chillwave', 'dream pop'], ['darkwave', 'cold wave'], ['dark pop', 'synthwave'], ['electropop', 'dance pop']]],
+  'techno': ['techno', [['hard techno', 'industrial techno'], ['tech house', 'acid techno'], ['minimal techno', 'detroit techno'], ['dub techno', 'organic house'], ['ambient techno', 'dub techno'], ['dub techno', 'minimal techno'], ['melodic techno', 'progressive house'], ['melodic techno', 'tech house']]],
+};
+
+export function getMoodGenres(genre, colorKey, vivid = true) {
+  const entry = TABLE[genre];
+  if (!entry) return { base: genre, micro: [] };
+  const [base, cells] = entry;
+  const index = COLOR_ORDER.indexOf(colorKey);
+  if (index === -1) return { base, micro: [] };
+  const micro = cells[index];
+  return { base, micro: vivid ? micro : [...micro].reverse() };
+}

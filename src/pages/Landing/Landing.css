@@ -1,0 +1,161 @@
+@font-face {
+  font-family: 'GothamUltra';
+  src: url('../../../public/fonts/Gotham/GOTHAM-ULTRA.TTF');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'GothamBold';
+  src: url('../../../public/fonts/Gotham/GOTHAM-LIGHT.TTF');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'GothamMedium';
+  src: url('../../../public/fonts/Gotham/GOTHAM-MEDIUM.TTF');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'GothamLight';
+  src: url('../../../public/fonts/Gotham/GOTHAM-LIGHT.TTF');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+.landing-pg-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    background: radial-gradient(#222222, #000000);
+}
+
+.landing-pg-title {
+    text-align: center;
+    font-size: 10vh;
+    font-family: 'GothamUltra';
+    color: #D9D9D9;
+}
+
+.landing-pg-description {
+    text-align: center;
+    color: #D9D9D9;
+    font-size: 3vh;
+    font-family: 'GothamLight';
+    margin: 20px;
+}
+
+.display {
+    align-content: center;
+}
+
+.btn {
+    border: none;
+    width: 120px;
+    height: 120px;
+    border-radius: 100px;
+    background: #D9D9D9;
+}
+
+@property --hue {
+  syntax: '<number>';
+  initial-value: 0;
+  inherits: false;
+}
+
+@keyframes rainbow {
+  to { --hue: 360; }
+}
+
+
+.button {
+  height: 180px;
+  width: 180px;
+  background: linear-gradient(135deg, #14ffe9, #ffeb3b, #ff00e0);
+  border-radius: 100px;
+  animation: animate 1.5s linear infinite;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  margin-top: 60px;
+}
+
+.button, .display, #msg {
+  transition: 0.3s;
+}
+
+.button:active .display {
+  background: rgba(255, 255, 255, 0.5);
+}
+
+.button:active .display #msg {
+  -webkit-text-fill-color: #1b1b1b;
+}
+
+.button:hover {
+  scale: 1.05;
+  animation: animate 0.7s linear infinite;
+  transform: translateY(-15px);
+}
+
+.button .display, .button span {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.button .display {
+  z-index: 1;
+  background-color: #1b1b1b;
+  height: 150px;
+  width: 150px;
+  border-radius: 100px;
+  text-align: center;
+}
+
+.button .display #msg {
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  background: linear-gradient(135deg, #14ffe9, #ffeb3b, #ff00e0);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+@keyframes animate {
+  100% {
+    filter: hue-rotate(360deg);
+  }
+}
+
+.button span {
+  height: 100%;
+  width: 100%;
+  background: inherit;
+  border-radius: 100px;
+}
+
+.button span:first-child {
+  filter: blur(15px);
+}
+
+.button span:last-child {
+  filter: blur(15px);
+  transition: 0.3s;
+}
+
+.button:hover span:last-child {
+  width: 110%;
+  height: 120%;
+}
